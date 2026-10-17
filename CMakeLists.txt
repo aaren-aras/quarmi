@@ -1,4 +1,4 @@
-﻿# CMakeList.txt : CMake project for tetrami, include source and define
+﻿# CMakeList.txt : CMake project for QUARMI, include source and define
 # project specific logic here.
 #
 cmake_minimum_required (VERSION 3.10)
@@ -9,13 +9,13 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("tetrami")
+project ("quarmi")
 
 # Add source to this project's executable.
-add_executable (tetrami "tetrami.cpp" "tetrami.h" "src/main.cpp" "src/image_detect.h")
+add_executable (quarmi "quarmi.cpp" "quarmi.h" "src/main.cpp" "src/image_detect.h")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET tetrami PROPERTY CXX_STANDARD 20)
+  set_property(TARGET quarmi PROPERTY CXX_STANDARD 20)
 endif()
 
 # TODO: Add tests and install targets if needed.

@@ -1,7 +1,7 @@
 ﻿// tetrami.cpp : Defines the entry point for the application.
 //
 
-#include "tetrami.h"
+#include "quarmi.h"
 
 using namespace std;
 
