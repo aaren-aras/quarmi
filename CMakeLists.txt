@@ -11,8 +11,11 @@ endif()
 
 project ("quarmi")
 
-# Add source to this project's executable.
-add_executable (quarmi "quarmi.cpp" "quarmi.h" "src/main.cpp" "src/image_detect.h")
+qt_add_executable(quarmi
+	src/main.cpp
+	src/window.h
+	src/window.cpp
+)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET quarmi PROPERTY CXX_STANDARD 20)
