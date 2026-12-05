@@ -1,15 +1,11 @@
-﻿# CMakeList.txt : CMake project for QUARMI, include source and define
-# project specific logic here.
-#
-cmake_minimum_required (VERSION 3.10)
+﻿cmake_minimum_required (VERSION 3.20)
+project(quarmi LANGUAGES CXX)
 
-# Enable Hot Reload for MSVC compilers if supported.
-if (POLICY CMP0141)
-  cmake_policy(SET CMP0141 NEW)
-  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
-endif()
+set(CMAKE_CXX_STANDARD 20) # C++20
+set(CMAKE_CXX_STANDARD_REQUIRED ON) 
+set(CMAKE_AUTOMOC ON) # use Qt's moc tool
 
-project ("quarmi")
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 qt_add_executable(quarmi
 	src/main.cpp
@@ -17,8 +13,6 @@ qt_add_executable(quarmi
 	src/window.cpp
 )
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET quarmi PROPERTY CXX_STANDARD 20)
-endif()
+target_link_libraries(quarmi PRIVATE Qt6::Widgets)
 
 # TODO: Add tests and install targets if needed.
