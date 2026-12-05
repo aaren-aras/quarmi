@@ -9,7 +9,7 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 qt_add_executable(quarmi
 	src/main.cpp
-	src/window.h
+	src/window.hpp
 	src/window.cpp
 )
 
