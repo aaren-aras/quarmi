@@ -1,29 +1,10 @@
-#include <iostream>
-#include "image_detect.h"
+#include <QApplication>
 
-int main(int argc, char** argv)
-{
-	std::cout << "tetrami — medical imaging multitool\n";
+#include "window.hpp"
 
-	if (argc < 2)
-	{
-		std::cerr << "Usage: tetrami <image-file>\n";
-		return 1;
-	}
-
-	std::string path = argv[1];
-	ImageType type = detectImageType(path);
-
-	std::cout << "Detected format: "
-		<< imageTypeToString(type)
-		<< std::endl;
-
-	// next steps:
-	// - load image
-	// - dump metadata
-	// - visualize
-	// - convert
-	// - segment
-
-	return 0;
+int main(int argc, char* argv[]) {
+    QApplication app(argc, argv);
+    MainWindow w;
+    w.show();
+    return app.exec();
 }
