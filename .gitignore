@@ -1,7 +1,10 @@
+
 # Build outputs and caches
 out/
 build/
 .vs/
+CMakePresets.json
+CMakeUserPresets.json
 
 # OS-specific
 .DS_Store
